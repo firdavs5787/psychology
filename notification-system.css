@@ -1,0 +1,592 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════
+ * CUSTOM UI NOTIFICATION SYSTEM - STYLES
+ * ═══════════════════════════════════════════════════════════════════════
+ * 
+ * Comprehensive styles for custom modals, toasts, and dropdowns
+ * Matches existing design system with smooth animations
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL OVERLAY & CONTAINER
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.ui-modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.ui-modal-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-width: 90%;
+    width: 450px;
+    max-height: 90vh;
+    overflow: hidden;
+    transform: scale(0.9) translateY(-20px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-modal-overlay.active .ui-modal-container {
+    transform: scale(1) translateY(0);
+}
+
+/* Dark mode support */
+html[data-theme="dark"] .ui-modal-container {
+    background: #2d2d3d;
+    color: #e5e7eb;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL HEADER
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 24px 16px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+html[data-theme="dark"] .ui-modal-header {
+    border-bottom-color: #3d3d4d;
+}
+
+.ui-modal-icon {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.ui-modal-title {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+html[data-theme="dark"] .ui-modal-title {
+    color: #e5e7eb;
+}
+
+.ui-modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #6b7280;
+    transition: color 0.2s, background 0.2s;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ui-modal-close:hover {
+    color: #1f2937;
+    background: #f3f4f6;
+}
+
+html[data-theme="dark"] .ui-modal-close:hover {
+    color: #e5e7eb;
+    background: #3d3d4d;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL BODY
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-modal-body {
+    padding: 24px;
+}
+
+.ui-modal-message {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0;
+}
+
+html[data-theme="dark"] .ui-modal-message {
+    color: #d1d5db;
+}
+
+.ui-modal-input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #1f2937;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ui-modal-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+html[data-theme="dark"] .ui-modal-input {
+    background: #1a1a2e;
+    border-color: #3d3d4d;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .ui-modal-input:focus {
+    border-color: #3b82f6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL FOOTER
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding: 16px 24px 24px 24px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.ui-btn-primary {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.ui-btn-primary:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.ui-btn-secondary {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.ui-btn-secondary:hover {
+    background: #d1d5db;
+}
+
+html[data-theme="dark"] .ui-btn-secondary {
+    background: #3d3d4d;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .ui-btn-secondary:hover {
+    background: #4d4d5d;
+}
+
+.ui-btn-danger {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.ui-btn-danger:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.ui-toast {
+    background: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    max-width: 400px;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: all;
+}
+
+.ui-toast.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ui-toast.removing {
+    opacity: 0;
+    transform: translateX(400px) scale(0.8);
+}
+
+html[data-theme="dark"] .ui-toast {
+    background: #2d2d3d;
+    color: #e5e7eb;
+}
+
+/* Toast types */
+.ui-toast-success {
+    border-left: 4px solid #10b981;
+}
+
+.ui-toast-error {
+    border-left: 4px solid #ef4444;
+}
+
+.ui-toast-warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.ui-toast-info {
+    border-left: 4px solid #3b82f6;
+}
+
+.ui-toast-icon {
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.ui-toast-message {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+html[data-theme="dark"] .ui-toast-message {
+    color: #e5e7eb;
+}
+
+.ui-toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #6b7280;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ui-toast-close:hover {
+    color: #1f2937;
+}
+
+html[data-theme="dark"] .ui-toast-close:hover {
+    color: #e5e7eb;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DROPDOWN MENUS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 350px;
+    max-height: 400px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.ui-dropdown.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+html[data-theme="dark"] .ui-dropdown {
+    background: #2d2d3d;
+    color: #e5e7eb;
+}
+
+.ui-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+html[data-theme="dark"] .ui-dropdown-header {
+    border-bottom-color: #3d3d4d;
+}
+
+.ui-dropdown-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: #1f2937;
+}
+
+html[data-theme="dark"] .ui-dropdown-header h3 {
+    color: #e5e7eb;
+}
+
+.ui-dropdown-header button {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.ui-dropdown-header button:hover {
+    color: #2563eb;
+}
+
+.ui-dropdown-content {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Custom scrollbar */
+.ui-dropdown-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ui-dropdown-content::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+
+.ui-dropdown-content::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+}
+
+html[data-theme="dark"] .ui-dropdown-content::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+html[data-theme="dark"] .ui-dropdown-content::-webkit-scrollbar-thumb {
+    background: #3d3d4d;
+}
+
+.ui-dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.ui-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.ui-dropdown-item:hover {
+    background: #f9fafb;
+}
+
+html[data-theme="dark"] .ui-dropdown-item {
+    border-bottom-color: #3d3d4d;
+}
+
+html[data-theme="dark"] .ui-dropdown-item:hover {
+    background: #3d3d4d;
+}
+
+.ui-dropdown-item-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ui-dropdown-item-content {
+    flex: 1;
+}
+
+.ui-dropdown-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 4px 0;
+}
+
+html[data-theme="dark"] .ui-dropdown-item-title {
+    color: #e5e7eb;
+}
+
+.ui-dropdown-item-description {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+}
+
+html[data-theme="dark"] .ui-dropdown-item-description {
+    color: #9ca3af;
+}
+
+.ui-dropdown-item-time {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0;
+}
+
+html[data-theme="dark"] .ui-dropdown-item-time {
+    color: #6b7280;
+}
+
+.ui-dropdown-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+html[data-theme="dark"] .ui-dropdown-footer {
+    border-top-color: #3d3d4d;
+}
+
+.ui-dropdown-footer a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.ui-dropdown-footer a:hover {
+    color: #2563eb;
+}
+
+/* Badge for unread count */
+.ui-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    .ui-modal-container {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .ui-toast-container {
+        left: 20px;
+        right: 20px;
+    }
+
+    .ui-toast {
+        min-width: auto;
+        max-width: 100%;
+    }
+
+    .ui-dropdown {
+        width: 300px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Focus visible for keyboard navigation */
+.ui-btn:focus-visible,
+.ui-modal-close:focus-visible,
+.ui-toast-close:focus-visible,
+.ui-modal-input:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .ui-modal-overlay,
+    .ui-modal-container,
+    .ui-toast,
+    .ui-dropdown,
+    .ui-btn {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PRINT STYLES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media print {
+
+    .ui-modal-overlay,
+    .ui-toast-container,
+    .ui-dropdown {
+        display: none !important;
+    }
+}

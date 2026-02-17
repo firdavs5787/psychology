@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - ITMA</title>
+    <link rel="stylesheet" href="main-styles.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="stylesheet" href="test-styles.css">
+    <link rel="icon" type="image/png" href="piima.svg">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <div class="test-interface">
+        <!-- Top Navbar -->
+        <header class="test-navbar">
+            <div class="nav-left">
+                <div class="logo-box">
+                    <img src="piima.svg" alt="ITMA" class="logo-img">
+                </div>
+                <div class="test-info">
+                    <h1 class="test-title" id="testName">Psixologik Test</h1>
+                    <div class="test-meta">
+                        <span class="q-counter" id="counterBadge">1 / 40</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <div class="global-progress">
+                    <div class="progress-info">
+                        <span><span data-translate="test_progress">Javoblar</span>: <b id="answeredCount">0</b></span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-thumb" id="progressBar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <!-- Language Buttons -->
+                <div class="lang-group" style="display: flex; gap: 5px; margin-right: 10px;">
+                    <button class="action-btn lang-btn" onclick="changeLanguage('uz')" title="O'zbek"
+                        style="padding: 0 8px; width: auto;">
+                        <span style="font-size: 1.2rem;">🇺🇿</span>
+                    </button>
+                    <button class="action-btn lang-btn" onclick="changeLanguage('ru')" title="Русский"
+                        style="padding: 0 8px; width: auto;">
+                        <span style="font-size: 1.2rem;">🇷🇺</span>
+                    </button>
+                    <button class="action-btn lang-btn" onclick="changeLanguage('en')" title="English"
+                        style="padding: 0 8px; width: auto;">
+                        <span style="font-size: 1.2rem;">🇺🇸</span>
+                    </button>
+                </div>
+
+                <button class="action-btn theme-btn" onclick="toggleTheme()" title="Mavzuni o'zgartirish">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        width="20" height="20">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        width="20" height="20">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="action-btn report-btn" onclick="openComplaintModal()" id="complaintBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span data-translate="complaints">Shikoyat</span>
+                </button> <button class="finish-test-btn" onclick="finishTest()" id="finishTestBtn"
+                    data-translate="submit_test">Yakunlash</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Column: Question Area -->
+            <div class="question-column">
+                <div class="question-card" id="questionCard">
+                    <!-- Question content will be loaded here -->
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn prev magnetic-btn" onclick="previousQuestion()" id="prevBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <span data-translate="previous">Oldingi</span>
+                    </button>
+                    <button class="nav-btn next magnetic-btn" onclick="nextQuestion()" id="nextBtn">
+                        <span data-translate="next">Keyingi</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <aside class="sidebar">
+                <div class="savollar-card">
+                    <h3 class="sidebar-title" data-translate="questions">Savollar</h3>
+                    <div class="questions-grid" id="questionsGrid">
+                        <!-- Question grid will be loaded here -->
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="dot current"></span>
+                            <span data-translate="question">Hozirgi savol</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot answered"></span>
+                            <span data-translate="test_saved">Javob berilgan</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot empty"></span>
+                            <span data-translate="unanswered">Javob berilmagan</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+
+    <!-- Finish Test Modal -->
+    <div id="finishModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeFinishModal()"></div>
+        <div class="modal-content">
+            <h2>Testni yakunlashni xohlaysizmi?</h2>
+            <p>Javob berilgan savollar: <strong id="modalAnsweredCount">0</strong> / <strong
+                    id="modalTotalCount">0</strong></p>
+            <p>Javob berilmagan savollar: <strong id="modalUnansweredCount">0</strong></p>
+            <div class="modal-actions">
+                <button class="btn-secondary magnetic-btn" onclick="closeFinishModal()">Bekor qilish</button>
+                <button class="btn-danger magnetic-btn" onclick="confirmFinish()">Ha, yakunlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div id="complaintModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeComplaintModal()"></div>
+        <div class="modal-content">
+            <h2>Shikoyat bildirish</h2>
+            <p>Test davomida duch kelgan muammolaringizni bizga xabar bering</p>
+            <form id="complaintForm" onsubmit="submitComplaint(event)" class="complaint-form">
+                <div class="complaint-form-group">
+                    <label for="complaintType">Shikoyat turi:</label>
+                    <select id="complaintType" required>
+                        <option value="">Tanlang</option>
+                        <option value="technical">Texnik muammo</option>
+                        <option value="content">Savol mazmuni</option>
+                        <option value="interface">Interfeys muammosi</option>
+                        <option value="other">Boshqa</option>
+                    </select>
+                </div>
+                <div class="complaint-form-group">
+                    <label for="complaintText">Shikoyat matni:</label>
+                    <textarea id="complaintText" rows="4" placeholder="Muammongizni batafsil tavsiflang..."
+                        required></textarea>
+                </div>
+                <div class="complaint-modal-actions">
+                    <button type="button" class="btn-secondary magnetic-btn" onclick="closeComplaintModal()">Bekor
+                        qilish</button>
+                    <button type="submit" class="btn-submit-complaint magnetic-btn">Yuborish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="local-storage-db.js"></script>
+    <script src="test.js"></script>
+    <script src="main-script.js"></script>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        // Complaint Modal Functions
+        function openComplaintModal() {
+            document.getElementById('complaintModal').classList.remove('hidden');
+        }
+
+        function closeComplaintModal() {
+            document.getElementById('complaintModal').classList.add('hidden');
+            document.getElementById('complaintForm').reset();
+        }
+
+        function submitComplaint(event) {
+            event.preventDefault();
+
+            const complaintType = document.getElementById('complaintType').value;
+            const complaintText = document.getElementById('complaintText').value;
+
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const googleUser = JSON.parse(localStorage.getItem('googleUser'));
+            const githubUser = JSON.parse(localStorage.getItem('githubUser'));
+            const registeredUser = JSON.parse(localStorage.getItem('registeredUser'));
+
+            let user = currentUser || googleUser || githubUser || registeredUser;
+
+            if (!user) {
+                alert('Foydalanuvchi ma\'lumotlari topilmadi!');
+                return;
+            }
+
+            // Get current test info
+            const currentTest = JSON.parse(localStorage.getItem('currentTest'));
+
+            // Create complaint object
+            const complaint = {
+                id: Date.now().toString(),
+                user: `${user.name || user.firstName} ${user.family || user.lastName}`,
+                userId: user.id || user.email,
+                avatar: user.name ? user.name.charAt(0) + (user.family || user.lastName).charAt(0) : 'U',
+                date: new Date().toLocaleString('uz-UZ'),
+                type: complaintType,
+                text: complaintText,
+                testName: currentTest ? currentTest.title : 'Noma\'lum test',
+                status: 'pending'
+            };
+
+            // Save complaint to localStorage
+            const complaints = JSON.parse(localStorage.getItem('complaints')) || [];
+            complaints.push(complaint);
+            localStorage.setItem('complaints', JSON.stringify(complaints));
+
+            // Close modal and show success message
+            closeComplaintModal();
+            alert('Shikoyatingiz muvaffaqiyatli yuborildi! Admin tez orada ko\'rib chiqadi.');
+        }
+    </script>
+</body>
+
+</html>

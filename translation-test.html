@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Test</title>
+</head>
+<body>
+    <h1>Google Translate Test</h1>
+    <textarea id="inputText" rows="3" placeholder="O'zbekcha matn kiriting...">Salom dunyo! Bu test matn.</textarea>
+    <br><br>
+    <button onclick="testTranslation()">Tarjima qilish</button>
+    <br><br>
+    <div>
+        <strong>English:</strong> <span id="englishResult"></span>
+    </div>
+    <div>
+        <strong>Русский:</strong> <span id="russianResult"></span>
+    </div>
+
+    <script>
+        async function testTranslation() {
+            const text = document.getElementById('inputText').value;
+            if (!text.trim()) {
+                alert('Matn kiriting!');
+                return;
+            }
+
+            try {
+                // Test English translation
+                const enResult = await translateText(text, 'uz', 'en');
+                document.getElementById('englishResult').textContent = enResult;
+
+                // Test Russian translation
+                const ruResult = await translateText(text, 'uz', 'ru');
+                document.getElementById('russianResult').textContent = ruResult;
+
+                alert('Tarjima muvaffaqiyatli!');
+            } catch (error) {
+                console.error('Translation error:', error);
+                alert('Tarjima xatoligi: ' + error.message);
+            }
+        }
+
+        async function translateText(text, fromLang, toLang) {
+            try {
+                const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${fromLang}&tl=${toLang}&dt=t&q=${encodeURIComponent(text)}`);
+                const data = await response.json();
+                return data[0][0][0];
+            } catch (error) {
+                console.error('Google Translate API error:', error);
+                throw error;
+            }
+        }
+    </script>
+</body>
+</html>

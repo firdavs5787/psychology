@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTech - Savollar Paneli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-color: #f0f2f5;
+      --white: #ffffff;
+      --primary-purple: #5e4bb6;
+      --primary-green: #82ca9d;
+      --light-green: #d4f4e2;
+      --text-main: #4a4a4a;
+      --text-muted: #8e8e8e;
+      --border-color: #e0e0e0;
+      --input-bg: #f3f4f6;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      --sidebar-bg: #5546a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .main-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      min-height: calc(100vh - 40px);
+    }
+
+    /* Main Content Area */
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-color);
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-bar {
+      background: var(--bg-color);
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      width: 400px;
+    }
+
+    .search-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      margin-right: 10px;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 16px;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .username {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-color);
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Content Area */
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 24px;
+      padding: 24px 32px;
+      flex: 1;
+    }
+
+    .editor-section, .sidebar-section {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Editor Section */
+    .back-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .back-nav:hover {
+      color: var(--primary-purple);
+    }
+
+    .nav-title {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .add-question-badge {
+      background: var(--primary-purple);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      margin-left: auto;
+      transition: transform 0.2s;
+    }
+
+    .add-question-badge:hover {
+      transform: scale(1.1);
+    }
+
+    .questions-list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 600px;
+    }
+
+    .question-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: all 0.3s;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .question-number-text {
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .question-input {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 10px 12px;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      transition: all 0.3s;
+    }
+
+    .question-input:focus {
+      outline: none;
+      border-color: var(--primary-purple);
+      background: white;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+      color: white;
+    }
+
+    .tab-btn.purple {
+      background-color: var(--primary-purple);
+    }
+
+    .tab-btn.green {
+      background-color: var(--primary-green);
+    }
+
+    .tab-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .options-label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-color);
+      border-radius: 4px;
+      background: white;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkbox:hover {
+      border-color: var(--primary-purple);
+    }
+
+    .checkbox.checked {
+      background-color: var(--primary-green);
+      border-color: var(--primary-green);
+    }
+
+    .checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .option-input {
+      flex: 1;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: all 0.3s;
+    }
+
+    .option-input:focus {
+      outline: none;
+      border-color: var(--primary-purple);
+      background: white;
+    }
+
+    .option-item.correct {
+      background: var(--light-green);
+      padding: 8px;
+      border-radius: 6px;
+      margin-left: -8px;
+      margin-right: -8px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .correct-label {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary-green);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .tf-option-text {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .question-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .action-btn:hover {
+      color: var(--primary-purple);
+    }
+
+    .action-btn.delete:hover {
+      color: #e74c3c;
+    }
+
+    .add-btn {
+      background-color: var(--primary-purple);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #4e3a96;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(94, 75, 182, 0.3);
+    }
+
+    /* Sidebar Section */
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .sidebar-question-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg-color);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sidebar-question-item:hover {
+      background: #e8e9f0;
+    }
+
+    .sidebar-question-text {
+      font-size: 13px;
+      color: var(--text-main);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .review-btn {
+      background-color: var(--primary-purple);
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      margin-top: 16px;
+    }
+
+    .review-btn:hover {
+      background-color: #4e3a96;
+      transform: translateY(-1px);
+    }
+
+    .review-btn:disabled {
+      background-color: #d1d1e9;
+      color: #8e8eb2;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-text {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state-subtext {
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+      
+      .sidebar-section {
+        grid-row: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .search-bar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <!-- Main Content -->
+    <div class="content-wrapper">
+      <!-- Header -->
+      <header class="header">
+        <div class="search-bar">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Qidirish..." />
+        </div>
+        <div class="user-profile">
+          <div class="profile-info">
+            <img src="https://csspicker.dev/api/image/?q=woman+portrait&image_type=photo" alt="User Avatar" class="avatar" />
+            <span class="username">Shireen</span>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </button>
+            <button class="icon-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="content">
+        <div class="editor-section">
+          <div class="back-nav">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="nav-title">Savollar</span>
+            <div class="add-question-badge" id="addQuestionBtn">+</div>
+          </div>
+
+          <div class="questions-list" id="questionsList">
+            <div class="empty-state">
+              <div class="empty-state-text">Savol qo'shish uchun bu yerga bosing</div>
+              <div class="empty-state-subtext">Birinchi savolingizni yaratishdan boshlang</div>
+            </div>
+          </div>
+
+          <button class="add-btn" id="addQuestionBtnBottom">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Savol qo'shish
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <h2 class="sidebar-title">Savollarni tahrirlash/o'chirish</h2>
+          <div class="sidebar-content" id="sidebarContent">
+            <!-- Questions will appear here -->
+          </div>
+          <button class="review-btn" id="reviewBtn" disabled>Ko'rib chiqish</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let questions = [];
+    let questionIdCounter = 1;
+
+    function addQuestion() {
+      const newQuestion = {
+        id: questionIdCounter++,
+        type: 'mcq',
+        question: '',
+        options: ['', '', '', ''],
+        correctAnswer: null
+      };
+      
+      questions.push(newQuestion);
+      renderQuestions();
+      renderSidebar();
+    }
+
+    function deleteQuestion(id) {
+      questions = questions.filter(q => q.id !== id);
+      renderQuestions();
+      renderSidebar();
+    }
+
+    function updateQuestion(id, field, value) {
+      const question = questions.find(q => q.id === id);
+      if (question) {
+        question[field] = value;
+        renderSidebar();
+      }
+    }
+
+    function updateOption(id, index, value) {
+      const question = questions.find(q => q.id === id);
+      if (question) {
+        question.options[index] = value;
+      }
+    }
+
+    function toggleCorrectAnswer(id, index) {
+      const question = questions.find(q => q.id === id);
+      if (question) {
+        if (question.type === 'tf') {
+          question.correctAnswer = index;
+        } else {
+          question.correctAnswer = index;
+        }
+        renderQuestions();
+      }
+    }
+
+    function changeQuestionType(id, type) {
+      const question = questions.find(q => q.id === id);
+      if (question) {
+        question.type = type;
+        if (type === 'tf') {
+          question.options = ['To\'g\'ri', 'Noto\'g\'ri'];
+        } else if (type === 'mcq') {
+          question.options = ['', '', '', ''];
+        }
+        question.correctAnswer = null;
+        renderQuestions();
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsList');
+      
+      if (questions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-text">Savol qo'shish uchun bu yerga bosing</div>
+            <div class="empty-state-subtext">Birinchi savolingizni yaratishdan boshlang</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = questions.map(q => `
+        <div class="question-card">
+          <div class="question-header">
+            <div style="flex: 1;">
+              <div class="question-number-text">${q.id}.</div>
+              <input 
+                type="text" 
+                class="question-input" 
+                placeholder="Savolingizni kiriting..."
+                value="${q.question}"
+                onchange="updateQuestion(${q.id}, 'question', this.value)"
+              />
+            </div>
+            <div class="question-actions">
+              <button class="action-btn" onclick="alert('Tahrirlash funksiyasi')">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+              <button class="action-btn delete" onclick="deleteQuestion(${q.id})">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn green ${q.type === 'mcq' ? 'active' : ''}" onclick="changeQuestionType(${q.id}, 'mcq')">Ko'p tanlov</button>
+            <button class="tab-btn purple ${q.type === 'tf' ? 'active' : ''}" onclick="changeQuestionType(${q.id}, 'tf')">To'g'ri/Noto'g'ri</button>
+          </div>
+
+          <label class="options-label">Variantlar</label>
+          ${q.options.map((opt, index) => `
+            <div class="option-item ${q.correctAnswer === index ? 'correct' : ''}">
+              <div class="checkbox ${q.correctAnswer === index ? 'checked' : ''}" onclick="toggleCorrectAnswer(${q.id}, ${index})"></div>
+              ${q.type === 'tf' ? `
+                <span class="tf-option-text">${opt}</span>
+              ` : `
+                <input 
+                  type="text" 
+                  class="option-input" 
+                  placeholder="Variant ${index + 1}"
+                  value="${opt}"
+                  onchange="updateOption(${q.id}, ${index}, this.value)"
+                />
+              `}
+              ${q.correctAnswer === index ? '<span class="correct-label">To\'g\'ri javob</span>' : ''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebarContent');
+      const reviewBtn = document.getElementById('reviewBtn');
+      
+      if (questions.length === 0) {
+        container.innerHTML = '';
+        reviewBtn.disabled = true;
+        return;
+      }
+
+      reviewBtn.disabled = false;
+      
+      container.innerHTML = questions.map(q => `
+        <div class="sidebar-question-item">
+          <span class="sidebar-question-text">${q.id}. ${q.question || 'Nomsiz savol'}</span>
+          <div class="sidebar-actions">
+            <button class="action-btn" onclick="alert('Savol ${q.id} ni tahrirlash')">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+            <button class="action-btn delete" onclick="deleteQuestion(${q.id})">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Event listeners
+    document.getElementById('addQuestionBtn').addEventListener('click', addQuestion);
+    document.getElementById('addQuestionBtnBottom').addEventListener('click', addQuestion);
+    document.getElementById('reviewBtn').addEventListener('click', () => {
+      alert('Ko\'rib chiqish funksiyasi - Bu yerda imtihon ko\'rinishi ko\'rsatiladi');
+    });
+
+    // Initial render
+    renderQuestions();
+    renderSidebar();
+  </script>
+</body>
+</html>

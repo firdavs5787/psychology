@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish - ITMA Test Tizimi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login-styles.css">
+
+    <!-- Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+    <div class="split-container">
+        <!-- Left Panel - Login Form -->
+        <div class="left-panel">
+            <div class="form-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <img id="logoImage" src="Piimadark.svg" alt="PIIMA Logo" class="logo-icon">
+                </div>
+
+                <!-- Page Title -->
+                <h1 class="page-title">Tizimga kirish</h1>
+
+                <!-- Tab Buttons -->
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('login', event)">Kirish</button>
+                    <button class="tab-btn" onclick="switchTab('register', event)">Ro'yxatdan o'tish</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-field">
+                        <label class="field-label">Login<span class="required">*</span></label>
+                        <input type="text" class="input-field" id="loginUsername" placeholder="Loginingizni kiriting"
+                            required>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Parol<span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" class="input-field" id="loginPassword"
+                                placeholder="Parolingizni kiriting" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Tizimga kirish</button>
+
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form hidden">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="field-label">Ism<span class="required">*</span></label>
+                            <input type="text" class="input-field" id="registerFirstName" placeholder="Ismingiz"
+                                required>
+                        </div>
+                        <div class="form-field">
+                            <label class="field-label">Familiya<span class="required">*</span></label>
+                            <input type="text" class="input-field" id="registerLastName" placeholder="Familiyangiz"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Email<span class="required">*</span></label>
+                        <input type="email" class="input-field" id="registerEmail" placeholder="email@example.com"
+                            required>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Sinf<span class="required">*</span></label>
+                        <select class="input-field" id="registerClass" required>
+                            <option value="">Tanlang</option>
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Parol<span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" class="input-field" id="registerPassword"
+                                placeholder="Kamida 8 ta belgi" required minlength="8">
+                            <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Ro'yxatdan o'tish</button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider"><span>yoki</span></div>
+
+                <!-- Google Sign-In SDK -->
+                <div id="g_id_onload"
+                    data-client_id="907480198632-qe548e8nqmnkvsbik8tal5rf1o9gqula.apps.googleusercontent.com"
+                    data-callback="handleCredentialResponse" data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin" data-type="standard" data-size="large" data-theme="filled_blue"
+                    data-text="signin_with" data-shape="rectangular" data-logo_alignment="left"></div>
+
+                <!-- Bottom Controls -->
+                <div class="bottom-controls">
+                    <button class="control-btn lang-btn" onclick="changeLanguage('uz', event)" title="O'zbek">
+                        <img src="UZ.svg" alt="UZ" width="24" height="18">
+                    </button>
+                    <button class="control-btn lang-btn" onclick="changeLanguage('ru', event)" title="Русский">
+                        <img src="RU.svg" alt="RU" width="24" height="18">
+                    </button>
+                    <button class="control-btn lang-btn" onclick="changeLanguage('en', event)" title="English">
+                        <img src="US.svg" alt="US" width="24" height="18">
+                    </button>
+                    <button class="control-btn" onclick="toggleTheme()" title="Rejim">
+                        <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon hidden" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="local-storage-db.js"></script>
+    <script src="security-utils.js"></script>
+    <script src="auth.js"></script>
+    <script src="main-script.js"></script>
+    <script src="translations.js"></script>
+
+    <script>
+        function toggleTheme() {
+            // Call global toggleTheme from auth.js if available
+            if (typeof window.toggleTheme === 'function' && event) {
+                // auth.js handles the class toggle
+            } else {
+                document.body.classList.toggle('dark-mode');
+            }
+
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+            // Update logo for this page specifically
+            const logoImage = document.getElementById('logoImage');
+            if (logoImage) {
+                logoImage.src = isDark ? 'Piimadark.svg' : 'Piimalight.png';
+            }
+
+            // Update icons
+            const sunIcons = document.querySelectorAll('.sun-icon');
+            const moonIcons = document.querySelectorAll('.moon-icon');
+
+            sunIcons.forEach(icon => isDark ? icon.classList.add('hidden') : icon.classList.remove('hidden'));
+            moonIcons.forEach(icon => isDark ? icon.classList.remove('hidden') : icon.classList.add('hidden'));
+        }
+
+        // Check saved theme and auth on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check auth first
+            if (typeof redirectIfLoggedIn === 'function') {
+                redirectIfLoggedIn();
+            }
+
+            const savedTheme = localStorage.getItem('theme');
+            const isDark = savedTheme !== 'light'; // Default to dark
+            const logoImage = document.getElementById('logoImage');
+
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.body.classList.remove('light-mode');
+                if (logoImage) logoImage.src = 'Piimadark.svg';
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                if (logoImage) logoImage.src = 'Piimalight.png';
+            }
+
+            const sunIcons = document.querySelectorAll('.sun-icon');
+            const moonIcons = document.querySelectorAll('.moon-icon');
+            sunIcons.forEach(icon => isDark ? icon.classList.add('hidden') : icon.classList.remove('hidden'));
+            moonIcons.forEach(icon => isDark ? icon.classList.remove('hidden') : icon.classList.add('hidden'));
+        });
+
+        function initGoogleSignIn() {
+            // Show Google account selector modal with demo mode
+            showGoogleAccountModal();
+        }
+
+        function showGoogleAccountModal() {
+            // Create modal overlay
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+            `;
+
+            // Create modal content
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: white;
+                border-radius: 12px;
+                padding: 32px;
+                max-width: 400px;
+                width: 90%;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            `;
+
+            const title = document.createElement('h2');
+            title.textContent = 'Xush kelibsiz Google orqali';
+            title.style.cssText = 'font-size: 20px; font-weight: 600; margin-bottom: 24px; color: #202124;';
+
+            const subtitle = document.createElement('p');
+            subtitle.textContent = 'Kirish uchun akkauntingizni tanlang';
+            subtitle.style.cssText = 'font-size: 14px; color: #5f6368; margin-bottom: 32px;';
+
+            // Account option
+            const accountOption = document.createElement('div');
+            accountOption.style.cssText = `
+                border: 1px solid #dadce0;
+                border-radius: 8px;
+                padding: 16px;
+                cursor: pointer;
+                transition: all 0.2s;
+                margin-bottom: 16px;
+            `;
+            accountOption.addEventListener('mouseover', () => {
+                accountOption.style.background = '#f8f9fa';
+                accountOption.style.borderColor = '#4285f4';
+            });
+            accountOption.addEventListener('mouseout', () => {
+                accountOption.style.background = 'white';
+                accountOption.style.borderColor = '#dadce0';
+            });
+
+            const accountContent = document.createElement('div');
+            accountContent.style.cssText = 'display: flex; align-items: center; gap: 16px;';
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: 600;
+                font-size: 18px;
+            `;
+            avatar.textContent = 'MY';
+
+            const userInfo = document.createElement('div');
+            userInfo.style.cssText = 'flex: 1;';
+
+            const userName = document.createElement('div');
+            userName.textContent = 'muxlisayusubova@gmail.com';
+            userName.style.cssText = 'font-weight: 500; color: #202124; margin-bottom: 4px;';
+
+            const userEmail = document.createElement('div');
+            userEmail.textContent = 'Google akkaunt';
+            userEmail.style.cssText = 'font-size: 12px; color: #5f6368;';
+
+            userInfo.appendChild(userName);
+            userInfo.appendChild(userEmail);
+            accountContent.appendChild(avatar);
+            accountContent.appendChild(userInfo);
+            accountOption.appendChild(accountContent);
+
+            // Other account option
+            const otherAccountBtn = document.createElement('button');
+            otherAccountBtn.textContent = 'Boshqa ma\'lumot bilan kirish';
+            otherAccountBtn.style.cssText = `
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #dadce0;
+                border-radius: 4px;
+                background: white;
+                cursor: pointer;
+                font-size: 14px;
+                color: #3c4043;
+                transition: all 0.2s;
+            `;
+            otherAccountBtn.addEventListener('mouseover', () => {
+                otherAccountBtn.style.background = '#f8f9fa';
+            });
+            otherAccountBtn.addEventListener('mouseout', () => {
+                otherAccountBtn.style.background = 'white';
+            });
+
+            accountOption.addEventListener('click', () => {
+                document.body.removeChild(modal);
+                // Pre-fill with known user data
+                collectGoogleUserData('Mixlisa', 'Yusupova', 'muxlisayusubova@gmail.com');
+            });
+
+            otherAccountBtn.addEventListener('click', () => {
+                document.body.removeChild(modal);
+                collectGoogleUserData();
+            });
+
+            modalContent.appendChild(title);
+            modalContent.appendChild(subtitle);
+            modalContent.appendChild(accountOption);
+            modalContent.appendChild(otherAccountBtn);
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+
+            // Close on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+
+        function collectGoogleUserData(preFillName, preFillFamily, preFillEmail) {
+            // Show Google user form to collect additional data
+            const firstName = preFillName || prompt('Ismingiz:');
+            if (!firstName) return;
+
+            const lastName = preFillFamily || prompt('Familiyangiz:');
+            if (!lastName) return;
+
+            const email = preFillEmail || prompt('Email manzil:');
+            if (!email) return;
+
+            const birthDate = prompt('Tug\'ilgan sanangiz (Kun.Oy.Yil formatida, masalan: 15.03.2008):');
+            if (!birthDate) return;
+
+            // Store user data
+            const token = generateSecureToken();
+            const userData = {
+                id: Date.now().toString(),
+                firstName: firstName,
+                lastName: lastName,
+                name: firstName,
+                family: lastName,
+                username: email,
+                email: email,
+                class: 'Noma\'lum',
+                school: 'Noma\'lum',
+                password: 'google_auth',
+                role: 'student', // Default from this flow
+                token: token,
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+
+            // Also update users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (!users.find(u => u.email === email)) {
+                users.push(userData);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            // Redirect to test page
+            window.location.href = 'test.html';
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminLoginTime');
+            localStorage.removeItem('rememberMe');
+            window.location.href = 'index.html';
+        }
+
+        // Google Sign-In callback handler
+        function handleCredentialResponse(response) {
+            const token = response.credential;
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            const userInfo = JSON.parse(jsonPayload);
+
+            const sessionToken = generateSecureToken();
+            const userData = {
+                id: Date.now().toString(),
+                firstName: userInfo.given_name || 'User',
+                lastName: userInfo.family_name || 'Name',
+                name: userInfo.given_name || 'User',
+                family: userInfo.family_name || 'Name',
+                username: userInfo.email,
+                email: userInfo.email,
+                class: 'Noma\'lum',
+                school: 'Google Auth',
+                role: 'admin', // Demo assumption for admin panel Google login
+                token: sessionToken,
+                picture: userInfo.picture,
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            localStorage.setItem('adminToken', sessionToken);
+            localStorage.setItem('adminLoginTime', Date.now().toString());
+
+            // Sync with users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (!users.find(u => u.email === userInfo.email)) {
+                users.push(userData);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            window.location.href = 'admin-panel.html';
+        }
+
+        function initGitHubSignIn() {
+            // GitHub OAuth URL
+            const clientId = 'Ov23lim3Pd9LpjvnHBL7';
+            // Use base URI without query parameters
+            const baseUri = window.location.origin + '/admin.html';
+            const scope = 'user:email';
+
+            const authUrl = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(baseUri)}&scope=${scope}`;
+
+            // Open in new window or redirect
+            window.location.href = authUrl;
+        }
+
+        // Check for GitHub OAuth callback
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+
+            if (code) {
+                // GitHub OAuth callback - exchange code for access token
+                // In production, this would be handled by your backend
+                handleGitHubCallback(code);
+            }
+        });
+
+        function handleGitHubCallback(code) {
+            const sessionToken = generateSecureToken();
+            const userData = {
+                id: Date.now().toString(),
+                name: 'GitHub User',
+                family: 'User',
+                username: 'github_' + code.substring(0, 5),
+                email: 'user@github.com',
+                role: 'admin',
+                token: sessionToken,
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            localStorage.setItem('adminToken', sessionToken);
+            localStorage.setItem('adminLoginTime', Date.now().toString());
+
+            window.location.href = 'admin-panel.html';
+        }
+
+        function switchTab(tab, event) {
+            event.preventDefault();
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginBtn = document.querySelector('.tab-btn:nth-child(1)');
+            const registerBtn = document.querySelector('.tab-btn:nth-child(2)');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginBtn.classList.add('active');
+                registerBtn.classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                loginBtn.classList.remove('active');
+                registerBtn.classList.add('active');
+            }
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+
+</html>

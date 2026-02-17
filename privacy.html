@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxfiylik Siyosati - Psixologik Baholash</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="main-styles.css">
+    <style>
+        .page-wrapper {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+        }
+
+        .policy-header {
+            background: var(--bg-card);
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .policy-container {
+            max-width: 800px;
+            margin: -3rem auto 5rem;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 10;
+        }
+
+        .policy-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-soft);
+        }
+
+        .policy-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .policy-content ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .policy-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header class="main-header">
+            <div class="header-container">
+                <div class="logo-section">
+                    <a href="index.html"
+                        style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:1rem;">
+                        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" width="40" height="40"
+                                stroke="currentColor">
+                                <circle cx="50" cy="50" r="40" stroke-width="2" />
+                            </svg></div>
+                        <h1 class="logo-title">Psixologik Baholash</h1>
+                    </a>
+                </div>
+                <nav class="main-nav">
+                    <div class="language-selector">
+                        <button class="lang-btn active" onclick="changeLanguage('uz', event)" data-lang="uz">UZ</button>
+                        <button class="lang-btn" onclick="changeLanguage('en', event)" data-lang="en">EN</button>
+                        <button class="lang-btn" onclick="changeLanguage('ru', event)" data-lang="ru">RU</button>
+                    </div>
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                            </path>
+                        </svg>
+                        <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <button class="login-btn" onclick="window.location.href='index.html'"
+                        data-translate="dashboard">Bosh sahifa</button>
+                </nav>
+            </div>
+        </header>
+
+        <section class="policy-header reveal-item">
+            <h1 style="font-family:'Playfair Display',serif; font-size:3rem; margin-bottom:1rem;"
+                data-translate="privacy_title">Maxfiylik Siyosati</h1>
+            <p class="last-updated" data-translate="last_updated">So'nggi yangilanish: 20 Sentyabr, 2024</p>
+        </section>
+
+        <article class="policy-container reveal-item" style="transition-delay: 200ms;">
+            <div class="policy-content">
+                <p data-translate="privacy_intro">Ushbu Maxfiylik Siyosati "Psixologik Baholash" platformasi (keyingi
+                    o'rinlarda "Platforma")
+                    foydalanuvchilarining shaxsiy ma'lumotlarini qanday to'plashi, ishlatishi va himoya qilishini
+                    belgilaydi.</p>
+
+                <h2 data-translate="privacy_sec1_title">1. To'planadigan ma'lumotlar</h2>
+                <p data-translate="privacy_sec1_content">Biz quyidagi turdagi ma'lumotlarni to'plashimiz mumkin: Shaxsiy
+                    identifikatsiya ma'lumotlari, Aloqa ma'lumotlari, Test natijalari.</p>
+
+                <h2 data-translate="privacy_sec2_title">2. Ma'lumotlardan foydalanish maqsadi</h2>
+                <p data-translate="privacy_sec2_content">To'plangan ma'lumotlar foydalanuvchiga aniq va shaxsiy
+                    psixologik portretni taqdim etish va ta'lim sifatini oshirish uchun ishlatiladi.</p>
+
+                <h2 data-translate="privacy_sec3_title">3. Ma'lumotlar himoyasi</h2>
+                <p data-translate="privacy_sec3_content">Biz sizning ma'lumotlaringizni uchinchi shaxslarga sotmaymiz va
+                    tarqatmaymiz. Barcha ma'lumotlar
+                    zamonaviy shifrlash protokollari (SSL/TLS) orqali himoyalangan serverlarda saqlanadi.</p>
+
+                <h2>4. O'zgartirishlar kiritish</h2>
+                <p>Ushbu siyosat vaqt o'tishi bilan yangilanishi mumkin. Har qanday jiddiy o'zgarishlar haqida
+                    platformada e'lon qilinadi.</p>
+
+                <h2>5. Bog'lanish</h2>
+                <p>Agar sizda maxfiylik bo'yicha savollar tug'ilsa, iltimos <a href="contact.html"
+                        style="color:var(--accent-primary);" data-translate="contact">Bog'lanish</a> sahifasi orqali
+                    bizga murojaat qiling.</p>
+            </div>
+        </article>
+
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-links" style="margin-bottom: 2rem;">
+                    <h5 data-translate="quick_links" style="margin-bottom:1rem;">Tez havolalar</h5>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="margin-bottom:0.5rem;"><a href="about.html" data-translate="about"
+                                style="text-decoration:none; color:var(--text-secondary);">Biz haqimizda</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="contact.html" data-translate="contact"
+                                style="text-decoration:none; color:var(--text-secondary);">Bog'lanish</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="privacy.html" data-translate="privacy"
+                                style="text-decoration:none; color:var(--text-secondary);">Maxfiylik</a></li>
+                        <li><a href="terms.html" data-translate="terms"
+                                style="text-decoration:none; color:var(--text-secondary);">Shartlar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Psixologik Baholash. <span data-translate="all_rights">Barcha huquqlar
+                            himoyalangan.</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="translations.js"></script>
+    <script src="main-script.js"></script>
+</body>
+
+</html>

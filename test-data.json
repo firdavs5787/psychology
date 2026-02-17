@@ -1,0 +1,30 @@
+{
+  "questions": [
+    {
+      "id": "test-1",
+      "category": "Depressiya",
+      "text": "Test savol: Sizning kayfiyatingiz qanday?",
+      "options": [
+        "Yaxshi",
+        "Yomon",
+        "O'rtacha",
+        "Bilmayman"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Bu test savolidir"
+    }
+  ],
+  "complaints": [
+    {
+      "id": "complaint-test-1",
+      "user": "Test User",
+      "userId": "test@example.com",
+      "avatar": "TU",
+      "date": "06/02/2026, 09:13:13",
+      "type": "technical",
+      "text": "Test shikoyati: Texnik muammo",
+      "testName": "Depressiya testi",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+:root {
+    /* =========================================
+       1. SPACING SYSTEM (8pt Grid)
+       ========================================= */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+    --space-8: 64px;
+    --space-10: 80px;
+    --space-12: 96px;
+    --space-16: 128px;
+
+    /* =========================================
+       2. TYPOGRAPHY (Golden Ratio & Fluid)
+       ========================================= */
+    --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+    --font-size-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-lg: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);
+    --font-size-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    --font-size-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
+    --font-size-3xl: clamp(2rem, 1.8rem + 1vw, 2.5rem);
+    --font-size-4xl: clamp(2.5rem, 2.2rem + 1.5vw, 3.5rem);
+    --font-size-display: clamp(3.5rem, 3rem + 2.5vw, 5rem);
+
+    --line-height-tight: 1.1;
+    --line-height-snug: 1.3;
+    --line-height-relaxed: 1.618;
+    /* Golden Ratio */
+
+    /* =========================================
+       3. ANIMATION ENGINE (Cubic Bezier)
+       ========================================= */
+    /* Apple-style ease-out for smooth entrances */
+    --ease-out-apple: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Snappy playfulness for interactions */
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    /* Refined ease-in-out */
+    --ease-premium: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --duration-fast: 300ms;
+    --duration-base: 500ms;
+    --duration-slow: 800ms;
+    --duration-page: 1200ms;
+
+    /* =========================================
+       4. DEPTH & GLASSMORPHISM
+       ========================================= */
+    --glass-blur-sm: blur(8px);
+    --glass-blur-md: blur(16px);
+    --glass-blur-lg: blur(24px);
+
+    --depth-shadow-1: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+    --depth-shadow-2: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --depth-shadow-3: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --inner-glow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   UTILITIES & CLASSES
+   ========================================= */
+
+/* Smooth Scroll Container (if not using Lenis) */
+html.smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+/* Custom Cursor (Hidden on touch) */
+@media (hover: hover) and (pointer: fine) {
+
+    .cursor-dot,
+    .cursor-outline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        pointer-events: none;
+    }
+
+    .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent-primary);
+        transition: width 0.3s, height 0.3s, background-color 0.3s;
+    }
+
+    .cursor-outline {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--accent-primary);
+        transition: width 0.3s, height 0.3s, background-color 0.3s, transform 0.1s;
+    }
+
+    /* Hover State for Links/Buttons */
+    body.hovering .cursor-dot {
+        width: 12px;
+        height: 12px;
+        background-color: var(--accent-secondary);
+    }
+
+    body.hovering .cursor-outline {
+        width: 60px;
+        height: 60px;
+        border-color: transparent;
+        background-color: rgba(var(--accent-rgb), 0.1);
+    }
+}
+
+/* Magnetic Button Base */
+.magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    /* Transformation handled by JS */
+    will-change: transform;
+    transition: transform 0.2s var(--ease-out-apple);
+}
+
+.magnetic-btn:active {
+    transform: scale(0.95);
+}
+
+/* Staggered Reveal Animation Base */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+    will-change: opacity, transform;
+    transition: opacity var(--duration-slow) var(--ease-out-apple),
+        transform var(--duration-slow) var(--ease-out-apple);
+}
+
+.reveal-item.visible {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-blur-md);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--depth-shadow-1);
+}
+
+body.dark-mode .glass-panel {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Text Selection Aesthetic */
+::selection {
+    background: var(--accent-primary);
+    color: white;
+    text-shadow: none;
+}
+
+/* High-Quality Focus States */
+:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(139, 157, 195, 0.5);
+    /* Matching accent-primary */
+    transition: box-shadow var(--duration-fast) var(--ease-out-apple);
+}

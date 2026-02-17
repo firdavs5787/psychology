@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bog'lanish - Psixologik Baholash</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="main-styles.css">
+    <style>
+        .page-header {
+            background: var(--bg-secondary);
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .contact-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            background: var(--bg-card);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+
+        .contact-info {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .info-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            opacity: 0.9;
+        }
+
+        .info-content p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .contact-form-wrapper {
+            padding: 4rem 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--border-radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="index.html"
+                    style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:1rem;">
+                    <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" width="40" height="40"
+                            stroke="currentColor">
+                            <circle cx="50" cy="50" r="40" stroke-width="2" />
+                        </svg></div>
+                    <div class="logo-text">
+                        <h1 class="logo-title">Psixologik Baholash</h1>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('uz', event)" data-lang="uz">UZ</button>
+                    <button class="lang-btn" onclick="changeLanguage('en', event)" data-lang="en">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('ru', event)" data-lang="ru">RU</button>
+                </div>
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                        </path>
+                    </svg>
+                    <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="login-btn" onclick="window.location.href='index.html'" data-translate="dashboard">Bosh
+                    sahifa</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header reveal-item">
+        <h1 style="font-family:'Playfair Display',serif; font-size:3.5rem; margin-bottom:1rem; color:var(--text-primary);"
+            data-translate="contact_title">
+            Biz bilan bog'laning</h1>
+        <p style="color:var(--text-secondary); font-size:1.2rem;" data-translate="contact_subtitle">Savollaringiz bormi?
+            Biz sizga yordam berishdan
+            xursandmiz.</p>
+    </div>
+
+    <section class="contact-section">
+        <div class="contact-grid reveal-item" style="transition-delay: 200ms;">
+            <div class="contact-info">
+                <div>
+                    <h3 style="font-size:1.5rem; margin-bottom:2rem;" data-translate="contact_info_title">Aloqa
+                        ma'lumotlari</h3>
+                    <div class="info-item">
+                        <div class="info-icon">📧</div>
+                        <div class="info-content">
+                            <h4 data-translate="email_label">Elektron pochta</h4>
+                            <p>info@psixologik-baholash.uz</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h4 data-translate="phone_label">Telefon raqam</h4>
+                            <p>+998 71 200 00 00</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h4 data-translate="address_label">Manzil</h4>
+                            <p data-translate="address_value">Toshkent sh., Chilonzor tumani,<br>Muqimiy ko'chasi, 1-uy
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom:1rem; opacity:0.8;" data-translate="social_title">Ijtimoiy tarmoqlar</h4>
+                    <div style="display:flex; gap:1rem; font-size:1.5rem;">
+                        <span class="magnetic-btn" style="padding: 10px;">Telegram</span>
+                        <span class="magnetic-btn" style="padding: 10px;">Instagram</span>
+                        <span class="magnetic-btn" style="padding: 10px;">Facebook</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <h3 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:2rem; color:var(--text-primary);"
+                    data-translate="send_message_title">
+                    Xabar qoldiring</h3>
+                <form onsubmit="event.preventDefault(); alert('Xabaringiz muvaffaqiyatli yuborildi!');">
+                    <div class="form-group">
+                        <label class="form-label" data-translate="full_name">Ismingiz</label>
+                        <input type="text" class="form-control" placeholder="Ism familiyangiz" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="email">Email</label>
+                        <input type="email" class="form-control" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="message_label">Xabar mazmuni</label>
+                        <textarea class="form-control" rows="5" placeholder="Savolingiz yoki taklifingiz..."
+                            data-translate="message_placeholder" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary magnetic-btn" style="width:100%; justify-content:center;"
+                        data-translate="send_message_btn">Xabarni
+                        yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-links" style="margin-bottom: 2rem;">
+                <h5 data-translate="quick_links" style="margin-bottom:1rem;">Tez havolalar</h5>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:0.5rem;"><a href="about.html" data-translate="about"
+                            style="text-decoration:none; color:var(--text-secondary);">Biz haqimizda</a></li>
+                    <li style="margin-bottom:0.5rem;"><a href="contact.html" data-translate="contact"
+                            style="text-decoration:none; color:var(--text-secondary);">Bog'lanish</a></li>
+                    <li style="margin-bottom:0.5rem;"><a href="privacy.html" data-translate="privacy"
+                            style="text-decoration:none; color:var(--text-secondary);">Maxfiylik</a></li>
+                    <li><a href="terms.html" data-translate="terms"
+                            style="text-decoration:none; color:var(--text-secondary);">Shartlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Psixologik Baholash. <span data-translate="all_rights">Barcha huquqlar
+                        himoyalangan.</span></p>
+            </div>
+        </div>
+    </footer>
+    <script src="translations.js"></script>
+    <script src="main-script.js"></script>
+</body>
+
+</html>

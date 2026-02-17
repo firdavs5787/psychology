@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foydalanuvchi Paneli - ITMA</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="piima.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="stylesheet" href="portal-styles.css">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <!-- Portal Container -->
+    <div class="portal-container reveal-item">
+        <!-- Header -->
+        <header class="portal-header">
+            <div class="header-left">
+                <img src="Piimalight.png" alt="PIIMA Logo" class="portal-logo" id="portalLogo">
+            </div>
+
+            <div class="header-right">
+                <!-- User Name Display -->
+                <div class="user-name-portal" id="userNamePortal">
+                    <span id="userFullName"></span>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Logout Button -->
+                <button class="logout-btn" onclick="logout()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Chiqish</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="content-header">
+                <div>
+                    <h1 class="content-title" data-translate="available_tests">Mavjud testlar</h1>
+                </div>
+            </div>
+
+            <div class="tests-grid" id="testsGrid">
+                <!-- Tests will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div id="aiChatModal" class="chat-modal hidden">
+        <div class="chat-overlay" onclick="toggleAIChat()"></div>
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-title-section">
+                    <div class="ai-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="chat-title" data-translate="ai_assistant">AI Yordamchi</div>
+                        <div class="chat-status">
+                            <span class="status-dot"></span>
+                            <span data-translate="online">Onlayn</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="chat-close-btn" onclick="toggleAIChat()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    <div class="message-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        </svg>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text" data-translate="ai_greeting">
+                            Salom! Men sizning AI yordamchingizman. Test tizimi, savol va mavzular haqida savol bering!
+                        </div>
+                        <div class="message-time" data-translate="now">Hozir</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="quick-questions">
+                    <button class="quick-q-btn" onclick="sendQuickQuestion('Test qanday topshiriladi?')">
+                        Test qanday topshiriladi?
+                    </button>
+                    <button class="quick-q-btn" onclick="sendQuickQuestion('Natijalarni qachon ko\'raman?')">
+                        Natijalarni qachon ko'raman?
+                    </button>
+                    <button class="quick-q-btn" onclick="sendQuickQuestion('Qanday tayyorlanishim kerak?')">
+                        Qanday tayyorlanish kerak?
+                    </button>
+                </div>
+                <form class="chat-input-form" id="chatForm" onsubmit="sendMessage(event)">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Savolingizni yozing..."
+                        autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="portal.js"></script>
+    <script src="main-script.js"></script>
+    <script src="ai-chat.js"></script>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        // Theme Toggle Function
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+
+            // Update icons
+            const sunIcon = document.querySelector('.sun-icon');
+            const moonIcon = document.querySelector('.moon-icon');
+            const logo = document.getElementById('portalLogo');
+
+            if (sunIcon && moonIcon) {
+                if (isDark) {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                    if (logo) logo.src = 'Piimadark.svg';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                    if (logo) logo.src = 'Piimalight.png';
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+        }
+
+        // Check saved theme on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const logo = document.getElementById('portalLogo');
+
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                const sunIcon = document.querySelector('.sun-icon');
+                const moonIcon = document.querySelector('.moon-icon');
+                if (sunIcon && moonIcon) {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+                if (logo) logo.src = 'Piimadark.svg';
+            }
+
+            // Display user name
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            const userFullName = document.getElementById('userFullName');
+            if (currentUser && userFullName) {
+                userFullName.textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            }
+        });
+    </script>
+</body>
+
+</html>

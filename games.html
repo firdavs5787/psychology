@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="games_page_title">Games - ITMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --accent-blue: #4299e1;
+            --accent-blue-hover: #3182ce;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --accent-green: #48bb78;
+            --accent-red: #f56565;
+            --border-color: #e2e8f0;
+            --card-radius: 16px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+            margin-right: auto;
+            margin-left: 1rem;
+        }
+
+        .back-btn:hover {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* User Info & Login Styles */
+        .user-info-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name-display {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .portal-btn,
+        .login-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .portal-btn {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .portal-btn:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .login-btn {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .login-btn:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            padding-bottom: 5rem;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-blue);
+        }
+
+        .game-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .game-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .game-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .play-now {
+            color: var(--accent-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Game Overlay System */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .game-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-game {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: var(--bg-primary);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: all 0.2s;
+            z-index: 2000;
+        }
+
+        .close-game:hover {
+            background: #e2e8f0;
+            color: var(--text-primary);
+        }
+
+        .game-content {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Intro Screen */
+        .intro-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .intro-icon {
+            font-size: 5rem;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .intro-desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px rgba(66, 153, 225, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        /* Canvas Area */
+        #gameCanvasArea {
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1;
+            background: var(--bg-primary);
+            border-radius: 20px;
+            position: relative;
+            display: none;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Results Screen */
+        #resultsScreen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .result-score {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-lab {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Input Controls */
+        .input-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .game-input {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            outline: none;
+            width: 200px;
+        }
+
+        .game-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: #ffffff;
+            padding: 4rem 0;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #a0aec0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            background: var(--bg-primary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Dark Mode for Games Page */
+        body.dark-mode {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body.dark-mode header,
+        body.dark-mode .overlay {
+            background: #1e293b;
+        }
+
+        body.dark-mode .game-card:hover {
+            border-color: var(--accent-blue);
+        }
+
+        body.dark-mode .close-game {
+            background: #334155;
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo"><span data-translate="games_title_part1">GAMES</span></a>
+
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="language-switcher">
+                    <button class="lang-btn" onclick="changeLanguage('uz', event)" data-lang="uz">UZ</button>
+                    <button class="lang-btn" onclick="changeLanguage('en', event)" data-lang="en">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('ru', event)" data-lang="ru">RU</button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- User Info (shown when logged in) -->
+                <div class="user-info-nav" id="userInfoNav" style="display: none;">
+                    <span class="user-name-display" id="userNameDisplay"></span>
+                    <button class="portal-btn" onclick="window.location.href='portal.html'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M19 12H5"></path>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span data-translate="back">Qaytish</span>
+                    </button>
+                </div>
+
+                <!-- Login Button (shown when not logged in) -->
+                <button class="login-btn" id="loginBtn" onclick="window.location.href='login.html'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    <span style="margin-left: 6px;">Kirish</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero container">
+        <h1 data-translate="games_hero_title">Bepul intellektual o'yinlar</h1>
+        <p data-translate="games_hero_subtitle">Xotira, diqqat va mantiqiy fikrlashni rivojlantirish uchun maxsus
+            o'yinlar to'plami.</p>
+    </div>
+
+    <div class="container">
+        <div id="gamesCategories"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer" style="background: #1a202c; color: #ffffff; padding: 4rem 0; margin-top: auto;">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div class="footer-brand">
+                    <h4 data-translate="platform_name"
+                        style="font-weight: 800; font-size: 1.5rem; margin-bottom: 1rem;">Psixologik Baholash</h4>
+                    <p data-translate="footer_desc" style="color: #a0aec0; font-size: 0.9rem;">O'quvchilar uchun
+                        professional shaxsiyat testi platformasi</p>
+                </div>
+                <div class="footer-links">
+                    <h5 data-translate="quick_links"
+                        style="margin-bottom: 1.5rem; font-size: 0.9rem; text-transform: uppercase; color: #a0aec0;">Tez
+                        havolalar</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.75rem;"><a href="about.html" data-translate="about"
+                                style="color: #cbd5e0; text-decoration: none;">Biz haqimizda</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="contact.html" data-translate="contact"
+                                style="color: #cbd5e0; text-decoration: none;">Bog'lanish</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="privacy.html" data-translate="privacy"
+                                style="color: #cbd5e0; text-decoration: none;">Maxfiylik</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="terms.html" data-translate="terms"
+                                style="color: #cbd5e0; text-decoration: none;">Shartlar</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                <p>&copy; 2025 <span data-translate="platform_name">Psixologik Baholash</span>. <span
+                        data-translate="all_rights">Barcha huquqlar himoyalangan</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Game Overlay -->
+    <div id="gameOverlay" class="overlay">
+        <button class="close-game" onclick="quitGame()">&times;</button>
+        <div class="game-container">
+            <div class="game-content">
+                <div id="introScreen" class="intro-screen">
+                    <div id="introIcon" class="intro-icon"></div>
+                    <h2 id="introTitle" class="intro-title"></h2>
+                    <p id="introDesc" class="intro-desc"></p>
+                    <button class="btn-primary" onclick="startActualGame()">PLAY NOW</button>
+                </div>
+                <div id="statsBar" class="stats-bar">
+                    <div class="stat-box"><span id="scoreVal" class="stat-val">0</span><span
+                            class="stat-lab">Score</span></div>
+                    <div id="timerContainer" class="stat-box" style="display:none;"><span id="timerVal"
+                            class="stat-val">30</span><span class="stat-lab">Time</span></div>
+                </div>
+                <div id="gameCanvasArea">
+                    <canvas id="gameCanvas"></canvas>
+                    <div id="gameInputControls" class="input-controls">
+                        <input type="text" id="gameInput" class="game-input" placeholder="Type here...">
+                        <button class="btn-primary" style="padding: 12px 20px; font-size: 0.9rem;"
+                            onclick="processGameInput()">OK</button>
+                    </div>
+                </div>
+                <div id="resultsScreen">
+                    <div class="result-label" id="resultLabel">Score</div>
+                    <div class="result-score" id="finalScore">0</div>
+                    <p id="resultComment" style="color: var(--text-secondary); margin-bottom: 2rem;"></p>
+                    <button class="btn-primary" onclick="restartCurrentGame()">PLAY AGAIN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const games = [
+            { id: 'number_memory', category: 'memory', name: 'Number Memory', icon: '🔢', desc: 'Eng uzun raqamni eslab qoling.', transKey: 'game_num_mem' },
+            { id: 'sequence_memory', category: 'memory', name: 'Sequence Memory', icon: '🔄', desc: 'Kvadratlar ketma-ketligini eslab qoling.', transKey: 'game_seq_mem' },
+            { id: 'chimp', category: 'memory', name: 'Chimp Test', icon: '🐒', desc: 'Raqamlarni tartib bilan eslab qola olasizmi?', transKey: 'game_chimp' },
+            { id: 'verbal', category: 'memory', name: 'Verbal Memory', icon: '📖', desc: 'Ko\'rgan va ko\'rmagan so\'zlaringizni farqlang.', transKey: 'game_verbal' },
+            { id: 'visual', category: 'memory', name: 'Visual Memory', icon: '🧠', desc: 'Kafellerdagi naqshlarni eslab qoling.', transKey: 'game_visual' },
+
+            { id: 'math', category: 'logic', name: 'Quick Math', icon: '🧮', desc: 'Matematik misollarni tezkor yeching.', transKey: 'game_math' },
+            { id: 'typing', category: 'logic', name: 'Typing Speed', icon: '⌨️', desc: 'Yozish tezligingizni aniqlang.', transKey: 'game_typing' },
+            { id: 'scramble', category: 'logic', name: 'Word Scramble', icon: '🔤', desc: 'Harflardan so\'z yasang.', transKey: 'game_scramble' },
+            { id: 'spatial', category: 'logic', name: 'Spatial Reasoning', icon: '🧊', desc: 'Fazoiy tasavvur va mantiq testi.', transKey: 'game_spatial' },
+
+            { id: 'reaction', category: 'reflex', name: 'Reaction Time', icon: '⚡', desc: 'Rang o\'zgarganda darhol bosing.', transKey: 'game_reaction' },
+            { id: 'aim', category: 'reflex', name: 'Aim Trainer', icon: '🎯', desc: 'Nishonlarni tez va aniq bosing.', transKey: 'game_aim' },
+            { id: 'stroop', category: 'reflex', name: 'Stroop Test', icon: '🎨', desc: 'Matn rangini ayting, so\'zni emas.', transKey: 'game_stroop' }
+        ];
+
+        const categories = {
+            memory: { title: 'Xotira o\'yinlari', icon: '🧠', transKey: 'cat_memory' },
+            logic: { title: 'Mantiq va Mahorat', icon: '💡', transKey: 'cat_logic' },
+            reflex: { title: 'Reaksiya va Diqqat', icon: '🎯', transKey: 'cat_reflex' }
+        };
+
+        const container = document.getElementById('gamesCategories');
+
+        Object.keys(categories).forEach(catKey => {
+            const cat = categories[catKey];
+            const section = document.createElement('div');
+            section.className = 'category-section';
+            section.style.marginBottom = '4rem';
+
+            section.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color);">
+                    <span style="font-size: 2rem;">${cat.icon}</span>
+                    <h2 data-translate="${cat.transKey}" style="font-size: 2rem; font-weight: 800;">${cat.title}</h2>
+                </div>
+                <div class="games-grid"></div>
+            `;
+
+            const catGrid = section.querySelector('.games-grid');
+            games.filter(g => g.category === catKey).forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.onclick = () => openGame(g.id);
+                card.innerHTML = `
+                    <span class="game-icon">${g.icon}</span>
+                    <h3 data-translate="${g.transKey}_name">${g.name}</h3>
+                    <p data-translate="${g.transKey}_desc">${g.desc}</p>
+                    <div class="play-now">
+                        <span data-translate="play_now">O'ynash</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <path d="M5 12h14M12 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                `;
+                catGrid.appendChild(card);
+            });
+
+            container.appendChild(section);
+        });
+
+        let activeGame = null, isPlaying = false, score = 0, timer = 30, timerInt = null, level = 1, currentData = {};
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const overlay = document.getElementById('gameOverlay');
+        const gameArea = document.getElementById('gameCanvasArea');
+        const intro = document.getElementById('introScreen');
+        const results = document.getElementById('resultsScreen');
+        const stats = document.getElementById('statsBar');
+        const inputControls = document.getElementById('gameInputControls');
+        const gameInput = document.getElementById('gameInput');
+
+        function openGame(id) {
+            const g = games.find(x => x.id === id);
+            activeGame = g; overlay.style.display = 'flex'; intro.style.display = 'flex';
+            gameArea.style.display = 'none'; results.style.display = 'none'; stats.style.opacity = '0';
+            document.getElementById('introIcon').innerText = g.icon;
+            document.getElementById('introTitle').innerText = g.name;
+            document.getElementById('introDesc').innerText = g.desc;
+            canvas.width = 600; canvas.height = 600;
+        }
+
+        function quitGame() { overlay.style.display = 'none'; stopGame(); }
+        function stopGame() { isPlaying = false; if (timerInt) clearInterval(timerInt); activeGame = null; window.onkeydown = null; }
+        function startActualGame() {
+            isPlaying = true; intro.style.display = 'none'; gameArea.style.display = 'block'; stats.style.opacity = '1';
+            score = 0; level = 1; updateUI(); inputControls.style.display = 'none';
+            const map = { reaction: startReaction, number_memory: startNumMem, sequence_memory: startSeqMem, math: startMath, typing: startTyping, aim: startAim, chimp: startChimp, verbal: startVerbal, visual: startVisual, stroop: startStroop, scramble: startScramble, spatial: startSpatial };
+            if (map[activeGame.id]) map[activeGame.id]();
+        }
+        function restartCurrentGame() { results.style.display = 'none'; startActualGame(); }
+        function updateUI() { document.getElementById('scoreVal').innerText = score; }
+        function finishGame(val, label = "Score", msg = "") {
+            isPlaying = false; gameArea.style.display = 'none'; results.style.display = 'flex'; if (timerInt) clearInterval(timerInt);
+            document.getElementById('resultLabel').innerText = label; document.getElementById('finalScore').innerText = val; document.getElementById('resultComment').innerText = msg;
+        }
+        function startTimer(dur = 30) {
+            timer = dur; const container = document.getElementById('timerContainer'); container.style.display = 'block';
+            document.getElementById('timerVal').innerText = timer; if (timerInt) clearInterval(timerInt);
+            timerInt = setInterval(() => {
+                timer--; document.getElementById('timerVal').innerText = timer;
+                if (timer <= 0) finishGame(score, "Time's Up!", `Final Score: ${score}`);
+            }, 1000);
+        }
+        function processGameInput() {
+            const v = gameInput.value.trim();
+            if (activeGame.id === 'number_memory') handleNumSubmit(v);
+            if (activeGame.id === 'scramble') handleScrambleSubmit(v);
+            gameInput.value = "";
+        }
+
+        // --- GAME LOGICS ---
+        function startReaction() {
+            document.getElementById('timerContainer').style.display = 'none';
+            ctx.fillStyle = "#f56565"; ctx.fillRect(0, 0, 600, 600); ctx.fillStyle = "white"; ctx.font = "bold 40px Inter"; ctx.textAlign = "center";
+            ctx.fillText("WAIT FOR GREEN...", 300, 310);
+            let start = null; const delay = Math.random() * 3000 + 2000;
+            const timeout = setTimeout(() => {
+                if (!isPlaying) return; ctx.fillStyle = "#48bb78"; ctx.fillRect(0, 0, 600, 600); ctx.fillStyle = "white"; ctx.fillText("CLICK!", 300, 310); start = Date.now();
+            }, delay);
+            canvas.onclick = () => {
+                if (!start) { clearTimeout(timeout); finishGame("Too Early!", "Reaction Time", "Wait for the color to change."); return; }
+                const ms = Date.now() - start; finishGame(ms + "ms", "Reaction Time", "Great reflexes!");
+            };
+        }
+
+        function startNumMem() { document.getElementById('timerContainer').style.display = 'none'; currentData.level = 3; nextNum(); }
+        function nextNum() {
+            let n = ""; for (let i = 0; i < currentData.level; i++) n += Math.floor(Math.random() * 10);
+            currentData.ans = n; ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = "#2d3748"; ctx.font = "bold 60px Inter"; ctx.textAlign = "center"; ctx.fillText(n, 300, 310);
+            inputControls.style.display = 'none';
+            setTimeout(() => { if (!isPlaying) return; ctx.clearRect(0, 0, 600, 600); inputControls.style.display = 'flex'; gameInput.focus(); ctx.font = "bold 24px Inter"; ctx.fillText("What was the number?", 300, 200); }, 2000 + currentData.level * 200);
+        }
+        function handleNumSubmit(v) { if (v === currentData.ans) { score++; updateUI(); currentData.level++; nextNum(); } else finishGame(score, "Final Level", `The number was ${currentData.ans}`); }
+
+        function startSeqMem() { document.getElementById('timerContainer').style.display = 'none'; currentData.seq = []; nextSeq(); }
+        function nextSeq() { currentData.seq.push(Math.floor(Math.random() * 9)); currentData.playerPos = 0; playSeq(0); }
+        function playSeq(idx) {
+            if (idx >= currentData.seq.length) { renderSeqGrid(false); return; }
+            renderSeqGrid(true, currentData.seq[idx]); setTimeout(() => { renderSeqGrid(false); setTimeout(() => playSeq(idx + 1), 200); }, 600);
+        }
+        function renderSeqGrid(h, hi = -1) {
+            ctx.clearRect(0, 0, 600, 600); ctx.textAlign = "center";
+            for (let i = 0; i < 9; i++) {
+                const x = 100 + (i % 3) * 135, y = 100 + Math.floor(i / 3) * 135;
+                ctx.fillStyle = (h && i === hi) ? "white" : "#e2e8f0";
+                ctx.beginPath(); ctx.roundRect(x, y, 120, 120, 10); ctx.fill();
+            }
+            if (!h) canvas.onclick = (e) => {
+                const r = canvas.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top;
+                for (let i = 0; i < 9; i++) {
+                    const x = 100 + (i % 3) * 135, y = 100 + Math.floor(i / 3) * 135;
+                    if (mx >= x && mx <= x + 120 && my >= y && my <= y + 120) {
+                        if (i === currentData.seq[currentData.playerPos]) {
+                            currentData.playerPos++; ctx.fillStyle = "#4299e1"; ctx.beginPath(); ctx.roundRect(x, y, 120, 120, 10); ctx.fill();
+                            if (currentData.playerPos === currentData.seq.length) { score++; updateUI(); setTimeout(() => { canvas.onclick = null; nextSeq(); }, 400); }
+                        } else { ctx.fillStyle = "#f56565"; ctx.beginPath(); ctx.roundRect(x, y, 120, 120, 10); ctx.fill(); setTimeout(() => finishGame(score, "Game Over", "Wrong sequence."), 400); }
+                    }
+                }
+            }
+        }
+
+        function startMath() { startTimer(30); nextMath(); }
+        function nextMath() {
+            const a = Math.floor(Math.random() * 20) + 1, b = Math.floor(Math.random() * 20) + 1, op = ['+', '-', '*'][Math.floor(Math.random() * 3)];
+            let res = op === '+' ? a + b : (op === '-' ? a - b : a * b); ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = "#2d3748"; ctx.font = "bold 50px Inter"; ctx.textAlign = "center";
+            ctx.fillText(`${a} ${op} ${b} = ?`, 300, 200);
+            let os = [res]; while (os.length < 3) { let f = res + Math.floor(Math.random() * 10) - 5; if (!os.includes(f)) os.push(f); }
+            os.sort(() => Math.random() - 0.5); os.forEach((o, i) => {
+                ctx.fillStyle = "#edf2f7"; ctx.beginPath(); ctx.roundRect(100, 280 + i * 90, 400, 70, 10); ctx.fill();
+                ctx.fillStyle = "#2d3748"; ctx.font = "bold 30px Inter"; ctx.fillText(o, 300, 325 + i * 90);
+            });
+            canvas.onclick = (e) => {
+                const r = canvas.getBoundingClientRect(); const idx = Math.floor((e.clientY - r.top - 280) / 90);
+                if (idx >= 0 && idx < 3) { if (os[idx] === res) { score += 10; updateUI(); nextMath(); } else { score = Math.max(0, score - 5); updateUI(); nextMath(); } }
+            }
+        }
+
+        function startTyping() { startTimer(60); nextType(); }
+        function nextType() {
+            const pool = ["braintraining", "cognitive", "reaction", "memory", "speed", "attention", "mental", "focus", "pattern", "logic"];
+            currentData.w = pool[Math.floor(Math.random() * pool.length)]; ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = "#2d3748"; ctx.font = "bold 40px Inter"; ctx.textAlign = "center"; ctx.fillText(currentData.w, 300, 220);
+            ctx.font = "20px Inter"; ctx.fillStyle = "#a0aec0"; ctx.fillText("Keep typing...", 300, 280); currentData.t = "";
+            window.onkeydown = (e) => {
+                if (e.key.length === 1) { currentData.t += e.key; if (currentData.w.startsWith(currentData.t)) { if (currentData.t === currentData.w) { score++; updateUI(); nextType(); } } else { currentData.t = ""; } }
+            }
+        }
+
+        function startAim() { document.getElementById('timerContainer').style.display = 'none'; currentData.left = 30; currentData.start = Date.now(); nextAim(); }
+        function nextAim() {
+            if (currentData.left <= 0) { finishGame(((Date.now() - currentData.start) / 1000).toFixed(2) + "s", "Aim Speed", "Perfect accuracy!"); return; }
+            const tx = 50 + Math.random() * 500, ty = 50 + Math.random() * 500; ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = "#4299e1"; ctx.beginPath(); ctx.arc(tx, ty, 25, 0, Math.PI * 2); ctx.fill();
+            canvas.onclick = (e) => { const r = canvas.getBoundingClientRect(); if (Math.sqrt((e.clientX - r.left - tx) ** 2 + (e.clientY - r.top - ty) ** 2) < 25) { currentData.left--; score++; updateUI(); nextAim(); } }
+        }
+
+        function startChimp() { currentData.lvl = 4; nextChimp(); }
+        function nextChimp() { currentData.ns = []; let ps = []; while (currentData.ns.length < currentData.lvl) { let p = Math.floor(Math.random() * 25); if (!ps.includes(p)) { ps.push(p); currentData.ns.push({ v: currentData.ns.length + 1, p }); } } currentData.next = 1; currentData.h = false; renC(); }
+        function renC() {
+            ctx.clearRect(0, 0, 600, 600); ctx.textAlign = "center"; currentData.ns.forEach(n => {
+                if (n.v < currentData.next) return; const x = 100 + (n.p % 5) * 85, y = 100 + Math.floor(n.p / 5) * 85;
+                ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,0.1)"; ctx.shadowBlur = 10; ctx.beginPath(); ctx.roundRect(x, y, 70, 70, 10); ctx.fill();
+                if (!currentData.h) { ctx.fillStyle = "#2d3748"; ctx.font = "bold 30px Inter"; ctx.fillText(n.v, x + 35, y + 45); }
+            });
+            canvas.onclick = (e) => {
+                const r = canvas.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top;
+                currentData.ns.forEach(n => { if (n.v >= currentData.next) { const x = 100 + (n.p % 5) * 85, y = 100 + Math.floor(n.p / 5) * 85; if (mx >= x && mx <= x + 70 && my >= y && my <= y + 70) { if (n.v === currentData.next) { currentData.next++; currentData.h = true; if (currentData.next > currentData.lvl) { currentData.lvl++; score++; updateUI(); nextChimp(); } else renC(); } else finishGame(currentData.lvl - 1, "Levels", "Accuracy matters!"); } } });
+            }
+        }
+
+        function startVerbal() { score = 0; currentData.s = []; nextV(); }
+        function nextV() {
+            const pool = ["apple", "ocean", "mountain", "cloud", "river", "forest", "desert", "spring", "autumn", "winter"];
+            const n = Math.random() > 0.5 || currentData.s.length === 0; let w = n ? pool[Math.floor(Math.random() * pool.length)] : currentData.s[Math.floor(Math.random() * currentData.s.length)];
+            ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = "#2d3748"; ctx.font = "bold 45px Inter"; ctx.textAlign = "center"; ctx.fillText(w, 300, 220);
+            ctx.fillStyle = "#edf2f7"; ctx.beginPath(); ctx.roundRect(100, 320, 180, 60, 10); ctx.fill(); ctx.beginPath(); ctx.roundRect(320, 320, 180, 60, 10); ctx.fill();
+            ctx.fillStyle = "#2d3748"; ctx.font = "bold 20px Inter"; ctx.fillText("NEW", 190, 357); ctx.fillText("SEEN", 410, 357);
+            canvas.onclick = (e) => {
+                const r = canvas.getBoundingClientRect(); if (e.clientY - r.top >= 320 && e.clientY - r.top <= 380) {
+                    const isN = e.clientX - r.left < 300; const wasS = currentData.s.includes(w);
+                    if ((isN && !wasS) || (!isN && wasS)) { if (isN) currentData.s.push(w); score++; updateUI(); nextV(); } else finishGame(score, "Total Recall", "Better luck next time!");
+                }
+            }
+        }
+
+        function startVisual() { currentData.lvl = 1; nextVis(); }
+        function nextVis() {
+            const sz = Math.min(3 + Math.floor(currentData.lvl / 3), 6), ct = 3 + Math.floor(currentData.lvl / 2); currentData.hCells = []; currentData.pSel = [];
+            while (currentData.hCells.length < ct) { let i = Math.floor(Math.random() * sz * sz); if (!currentData.hCells.includes(i)) currentData.hCells.push(i); }
+            renVis(sz, true); setTimeout(() => { if (isPlaying) renVis(sz, false); }, 1200);
+        }
+        function renVis(sz, rv) {
+            ctx.clearRect(0, 0, 600, 600); ctx.textAlign = "center"; const m = 10, cs = (500 - (sz + 1) * m) / sz;
+            for (let i = 0; i < sz * sz; i++) {
+                const x = 50 + m + (i % sz) * (cs + m), y = 50 + m + Math.floor(i / sz) * (cs + m);
+                ctx.fillStyle = (rv && currentData.hCells.includes(i)) ? "#4299e1" : (currentData.pSel.includes(i) ? (currentData.hCells.includes(i) ? "#48bb78" : "#f56565") : "#e2e8f0");
+                ctx.beginPath(); ctx.roundRect(x, y, cs, cs, 8); ctx.fill();
+            }
+            if (!rv) canvas.onclick = (e) => {
+                const r = canvas.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top;
+                for (let i = 0; i < sz * sz; i++) {
+                    const x = 50 + m + (i % sz) * (cs + m), y = 50 + m + Math.floor(i / sz) * (cs + m);
+                    if (mx >= x && mx <= x + cs && my >= y && my <= y + cs) {
+                        if (currentData.pSel.includes(i)) return; currentData.pSel.push(i);
+                        if (!currentData.hCells.includes(i)) { renVis(sz, false); setTimeout(() => finishGame(currentData.lvl, "Final Level", "Try focusing more!"), 500); return; }
+                        renVis(sz, false); if (currentData.pSel.length === currentData.hCells.length) { score += currentData.lvl * 10; currentData.lvl++; updateUI(); setTimeout(nextVis, 600); }
+                    }
+                }
+            }
+        }
+
+        function startStroop() { startTimer(30); genS(); }
+        function genS() {
+            const cs = [{ n: 'RED', h: '#f56565' }, { n: 'BLUE', h: '#4299e1' }, { n: 'GREEN', h: '#48bb78' }, { n: 'YELLOW', h: '#ecc94b' }];
+            const wi = Math.floor(Math.random() * 4), ci = Math.floor(Math.random() * 4);
+            ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = cs[ci].h; ctx.font = "bold 70px Inter"; ctx.textAlign = "center"; ctx.fillText(cs[wi].n, 300, 200);
+            cs.forEach((c, i) => { ctx.fillStyle = "#edf2f7"; ctx.beginPath(); ctx.roundRect(150, 280 + i * 65, 300, 50, 8); ctx.fill(); ctx.fillStyle = "#2d3748"; ctx.font = "bold 20px Inter"; ctx.fillText(c.n, 300, 312 + i * 65); });
+            canvas.onclick = (e) => { const r = canvas.getBoundingClientRect(); const i = Math.floor((e.clientY - r.top - 280) / 65); if (i >= 0 && i < 4) { if (cs[i].h === cs[ci].h) { score += 15; updateUI(); genS(); } else { score = Math.max(0, score - 10); updateUI(); genS(); } } }
+        }
+
+        function startScramble() { startTimer(45); nextScr(); }
+        function nextScr() {
+            const pool = ["puzzle", "brain", "training", "logic", "memory", "focused", "insight", "dexterity"];
+            const w = pool[Math.floor(Math.random() * pool.length)], s = w.split('').sort(() => Math.random() - 0.5).join('');
+            currentData.ans = w; ctx.clearRect(0, 0, 600, 600); ctx.fillStyle = "#2d3748"; ctx.font = "bold 50px Inter"; ctx.textAlign = "center"; ctx.fillText(s, 300, 220);
+            inputControls.style.display = 'flex'; gameInput.focus();
+        }
+        function handleScrambleSubmit(v) { if (v === currentData.ans) { score += 20; updateUI(); nextScr(); } else finishGame(score, "Final Score", "Nice try!"); }
+
+        function startSpatial() { startTimer(30); nextSp(); }
+        function nextSp() {
+            ctx.clearRect(0, 0, 600, 600); ctx.textAlign = "center"; const type = Math.floor(Math.random() * 2);
+            if (type === 0) { const rot = Math.floor(Math.random() * 4) * 90; currentData.ans = rot === 0; ctx.save(); ctx.translate(150, 150); drawSpatialShape(); ctx.restore(); ctx.save(); ctx.translate(450, 150); ctx.rotate(rot * Math.PI / 180); drawSpatialShape(); ctx.restore(); ctx.fillStyle = "#2d3748"; ctx.font = "bold 24px Inter"; ctx.fillText("Are these identical?", 300, 320); }
+            else { const diff = Math.random() > 0.5; currentData.ans = !diff; ctx.save(); ctx.translate(150, 150); drawSpatialShape(); ctx.restore(); ctx.save(); ctx.translate(450, 150); drawSpatialShape(diff); ctx.restore(); ctx.fillStyle = "#2d3748"; ctx.font = "bold 24px Inter"; ctx.fillText("Do these match?", 300, 320); }
+            ctx.fillStyle = "#edf2f7"; ctx.beginPath(); ctx.roundRect(120, 380, 150, 60, 10); ctx.fill(); ctx.beginPath(); ctx.roundRect(330, 380, 150, 60, 10); ctx.fill();
+            ctx.fillStyle = "#2d3748"; ctx.font = "bold 20px Inter"; ctx.fillText("YES", 195, 417); ctx.fillText("NO", 405, 417);
+            canvas.onclick = (e) => { const r = canvas.getBoundingClientRect(); if (e.clientY - r.top >= 380 && e.clientY - r.top <= 440) { const isY = e.clientX - r.left < 300; if (isY === currentData.ans) { score += 25; updateUI(); nextSp(); } else finishGame(score, "Logic Fail", "Patterns can be tricky."); } }
+        }
+        function drawSpatialShape(diff = false) {
+            ctx.fillStyle = "#4299e1"; ctx.beginPath(); ctx.roundRect(-60, -60, 120, 120, 10); ctx.fill();
+            ctx.fillStyle = "#ffffff"; if (diff) ctx.fillRect(-40, -40, 30, 30); else ctx.fillRect(10, 10, 30, 30);
+            ctx.beginPath(); ctx.arc(-20, 20, 15, 0, Math.PI * 2); ctx.fill();
+        }
+
+    </script>
+    <script src="auth.js"></script>
+    <script src="translations.js"></script>
+
+</body>
+
+</html>

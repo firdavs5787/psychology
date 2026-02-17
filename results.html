@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natijalar - ITMA</title>
+    <link rel="stylesheet" href="main-styles.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="stylesheet" href="results-styles.css">
+    <link rel="icon" type="image/png" href="piima.svg">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="35" r="15" stroke="currentColor" stroke-width="2" />
+                        <path d="M30 60C30 50 38 45 50 45C62 45 70 50 70 60" stroke="currentColor" stroke-width="2" />
+                        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" />
+                        <path d="M35 35C35 35 40 30 45 35M55 35C55 35 60 30 65 35" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1 class="logo-title" data-translate="platform_name">Psixologik Baholash</h1>
+                    <p class="logo-subtitle" data-translate="platform_subtitle">O'quvchilar uchun shaxsiyat testi</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="results-container reveal-item">
+        <div class="results-card" id="resultsCard">
+            <!-- Results will be loaded here -->
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="main-script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            const currentUser = checkAuth();
+            if (!currentUser) return;
+
+            // Get result ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const resultId = urlParams.get('id');
+
+            if (!resultId) {
+                showNotification('Natija topilmadi!', 'error');
+                setTimeout(() => {
+                    window.location.href = 'portal.html';
+                }, 2000);
+                return;
+            }
+
+            // Load result
+            loadResult(resultId);
+        });
+
+        function loadResult(resultId) {
+            const results = JSON.parse(localStorage.getItem('testResults')) || [];
+            const result = results.find(r => r.id === resultId);
+
+            if (!result) {
+                showNotification('Natija topilmadi!', 'error');
+                setTimeout(() => {
+                    window.location.href = 'portal.html';
+                }, 2000);
+                return;
+            }
+
+            displayResult(result);
+        }
+
+        function displayResult(result) {
+            const resultsCard = document.getElementById('resultsCard');
+
+            if (result.testType === 'personality') {
+                displayPersonalityResult(result, resultsCard);
+            } else {
+                displayRegularResult(result, resultsCard);
+            }
+        }
+
+        function displayRegularResult(result, resultsCard) {
+            let iconClass = 'high';
+            let congratsClass = '';
+            let message = 'Ajoyib natija! Siz a\'lo baho oldingiz!';
+
+            if (result.score < 70) {
+                iconClass = 'low';
+                congratsClass = 'low';
+                message = 'Yaxshiroq tayyorlanish kerak. Yana bir marta urinib ko\'ring!';
+            } else if (result.score < 85) {
+                iconClass = 'medium';
+                congratsClass = 'medium';
+                message = 'Yaxshi natija! Biroz ko\'proq mashq qiling.';
+            }
+
+            const userName = getStudentName(result.userId);
+            const timeMin = Math.floor(result.timeSpent / 60);
+            const timeSec = result.timeSpent % 60;
+
+            resultsCard.innerHTML = `
+                <div class="student-info-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span id="displayUserName"></span>
+                </div>
+                
+                <div class="personality-hero reveal-item">
+                    <div class="results-icon ${iconClass}">${result.score}%</div>
+                    <h1 class="personality-type-name" style="font-size: 3rem;" id="displayResultGrade"></h1>
+                    <p class="results-subtitle" id="displayTestTitle"></p>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-box"><div class="stat-value">${result.correctAnswers}</div><div class="stat-label">To'g'ri</div></div>
+                    <div class="stat-box"><div class="stat-value">${result.totalQuestions}</div><div class="stat-label">Jami</div></div>
+                    <div class="stat-box"><div class="stat-value">${timeMin}:${String(timeSec).padStart(2, '0')}</div><div class="stat-label">Vaqt</div></div>
+                </div>
+
+                <div class="personality-trait-bars" id="subjectAnalysisContainer">
+                    <h3 style="margin-bottom: 2rem; color: var(--text-primary); font-family: 'Playfair Display', serif;">Fanlar bo'yicha tahlil</h3>
+                    ${Object.entries(result.subjectScores || {}).map(([sub, score]) => renderSubjectBar(sub, score)).join('')}
+                </div>
+
+                <div class="congratulations ${congratsClass}" style="margin-top: 2rem;"><p id="displayMessage"></p></div>
+                ${renderActions()}
+            `;
+
+            // Set content safely
+            document.getElementById('displayUserName').textContent = userName;
+            document.getElementById('displayResultGrade').textContent = result.score >= 85 ? "A'lo" : result.score >= 70 ? "Yaxshi" : "Qoniqarsiz";
+            document.getElementById('displayTestTitle').textContent = result.testTitle;
+            document.getElementById('displayMessage').textContent = message;
+        }
+
+        function displayPersonalityResult(result, resultsCard) {
+            const personalityData = {
+                "INTJ": { name: "Me'mor", desc: "Strategik fikrlovchi, har bir narsa uchun rejasiga ega bo'lgan xayolparastlar." },
+                "INTP": { name: "Olim", desc: "Bilimga chanqoq, doimiy ravishda yangi g'oyalar va nazariyalarni qidiruvchi innovatorlar." },
+                "ENTJ": { name: "Komandir", desc: "Har doim yo'l topadigan yoki uni yaratadigan, qat'iyatli va irodali yetakchilar." },
+                "ENTP": { name: "Bahslashuvchi", desc: "Intellektual muammolarga qarshi tura olmaydigan, aqlli va qiziquvchan fikrlovchilar." },
+                "INFJ": { name: "Himoyachi", desc: "Sokin va sirli, ammo juda ilhomlantiruvchi va tinmaydigan idealistlar." },
+                "INFP": { name: "Vositachi", desc: "Yaxshi ish uchun hamisha yordam berishga tayyor, she'riy niyatli, mehribon va altruist insonlar." },
+                "ENFJ": { name: "Murabbiy", desc: "Tinglovchilarni hayratda qoldiradigan va ularni ilhomlantiradigan xarizmatik yetakchilar." },
+                "ENFP": { name: "Targ'ibotchi", desc: "Har doim tabassum qilish uchun sabab topa oladigan, g'ayratli, ijodkor va kirishimli ruhlar." },
+                "ISTJ": { name: "Logist", desc: "Haqiqatga tayanadigan, amaliy va ishonchli insonlar, ularning ishonchliligiga shubha yo'q." },
+                "ISFJ": { name: "Himoyachi", desc: "O'z yaqinlarini himoya qilishga tayyor, juda bag'rikeng va iliq himoyachilar." },
+                "ESTJ": { name: "Ijrochi", desc: "Narsalarni va odamlarni boshqarishda tengsiz bo'lgan ajoyib ma'murlar." },
+                "ESFJ": { name: "Konsul", desc: "G'amxo'r, ijtimoiy va mashhur insonlar, har doim yordam berishga intiladilar." },
+                "ISTP": { name: "Usta", desc: "Har xil turdagi asbob-uskunalar bilan ishlashni yoqtiradigan, jasur va amaliy tajribachilar." },
+                "ISFP": { name: "Go'zallik shaydosi", desc: "Har doim yangi narsalarni kashf etishga va sinab ko'rishga tayyor bo'lgan moslashuvchan va jozibador san'atkorlar." },
+                "ESTP": { name: "Tadbirkor", desc: "Xavf-xatarlardan qo'rqmaydigan, aqlli, g'ayratli va juda idrokli insonlar." },
+                "ESFP": { name: "Ko'ngilochar", desc: "Hech qachon zerikishga yo'l qo'ymaydigan, g'ayratli va spontan insonlar - hayot ular atrofida jo'sh uradi." }
+            };
+
+            const typeCode = result.personalityCode.split('-')[0];
+            const data = personalityData[typeCode] || { name: "Shaxsiyat", desc: "Sizning shaxsiyatingiz tahlili muvaffaqiyatli yakunlandi." };
+            const typeName = data.name;
+
+            const userName = getStudentName(result.userId);
+
+            resultsCard.innerHTML = `
+                <div class="student-info-badge dark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span id="pDisplayUserName"></span>
+                </div>
+                <div class="personality-hero reveal-item">
+                    <div class="personality-type-code" id="pDisplayTypeCode"></div>
+                    <h1 class="personality-type-name" id="pDisplayTypeName"></h1>
+                    <p class="results-subtitle" id="pDisplayTestTitle"></p>
+                </div>
+
+                <div class="personality-trait-bars">
+                    ${renderTraitBar("Zehniy (Mind)", "Introvert (I)", "Ekstravert (E)", result.traitScores.mindPct, "trait-mind")}
+                    ${renderTraitBar("Energiya (Energy)", "Observant (S)", "Intuitive (N)", result.traitScores.energyPct, "trait-energy")}
+                    ${renderTraitBar("Tabiat (Nature)", "Feeling (F)", "Thinking (T)", result.traitScores.naturePct, "trait-nature")}
+                    ${renderTraitBar("Taktika (Tactics)", "Prospecting (P)", "Judging (J)", result.traitScores.tacticsPct, "trait-tactics")}
+                    ${renderTraitBar("Identifikatsiya (Identity)", "Turbulent (T)", "Assertive (A)", result.traitScores.identityPct, "trait-identity")}
+                </div>
+
+                <div class="personality-description">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Qisqacha tahlil</h3>
+                    <p id="pDisplayDescription"></p>
+                </div>
+
+                <div class="congratulations" style="margin-top: 2rem; background: #f0f9ff; border-color: #bee3f8; color: #2b6cb0;">
+                    <p>Shaxsiyat tahlili muvaffaqiyatli yakunlandi!</p>
+                </div>
+
+                ${renderActions()}
+            `;
+
+            // Set content safely
+            document.getElementById('pDisplayUserName').textContent = userName;
+            document.getElementById('pDisplayTypeCode').textContent = result.personalityCode;
+            document.getElementById('pDisplayTypeName').textContent = typeName;
+            document.getElementById('pDisplayTestTitle').textContent = result.testTitle;
+            document.getElementById('pDisplayDescription').innerHTML = `Sizning shaxsiyat turi: <strong>${typeName} (${result.personalityCode})</strong>. ${data.desc}`;
+        }
+
+        function renderTraitBar(title, leftLabel, rightLabel, percentage, cssClass) {
+            const leftPct = 100 - percentage;
+            const rightPct = percentage;
+            const isRightSide = rightPct >= 50;
+            const displayPct = isRightSide ? rightPct : leftPct;
+            const activeSideLabel = isRightSide ? rightLabel : leftLabel;
+
+            return `
+                <div class="trait-item ${cssClass}">
+                    <div class="trait-info">
+                        <span class="trait-title">${title}</span>
+                        <span class="trait-percentage-display">${displayPct}% ${activeSideLabel}</span>
+                    </div>
+                    <div class="trait-bar-wrapper">
+                        <div class="trait-bar-left" style="width: ${leftPct}%"></div>
+                        <div class="trait-bar-right" style="width: ${rightPct}%"></div>
+                    </div>
+                    <div class="trait-labels">
+                        <span>${leftLabel}</span>
+                        <span>${rightLabel}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSubjectBar(title, percentage) {
+            return `
+                <div class="trait-item">
+                    <div class="trait-info">
+                        <span class="trait-title">${title}</span>
+                        <span class="trait-percentage-display">${percentage}%</span>
+                    </div>
+                    <div class="trait-bar-wrapper">
+                        <div class="trait-bar-right" style="width: ${percentage}%; background: var(--accent-primary);"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderActions() {
+            return `
+                <div class="results-actions">
+                    <button class="action-btn primary magnetic-btn" onclick="window.location.href='portal.html'">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Bosh sahifaga qaytish
+                    </button>
+                    <button class="action-btn secondary magnetic-btn" onclick="shareResult()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Ulashish
+                    </button>
+                </div>
+            `;
+        }
+
+        function shareResult() {
+            showNotification('Ulashish funksiyasi tez orada qo\'shiladi!', 'info');
+        }
+
+        function getStudentName(userId) {
+            try {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.id === userId);
+                if (user) {
+                    return `${user.name} ${user.family || ''}`;
+                }
+
+                // Fallback to current user if requested user not found
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                if (currentUser) {
+                    return `${currentUser.name} ${currentUser.family || ''}`;
+                }
+            } catch (e) {
+                console.error('Error getting student name:', e);
+            }
+            return 'O\'quvchi';
+        }
+    </script>
+</body>
+
+</html>

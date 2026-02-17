@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz haqimizda - Psixologik Baholash</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="main-styles.css">
+    <style>
+        .page-header {
+            background: var(--bg-secondary);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: var(--gradient-tertiary);
+            opacity: 0.05;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-section {
+            padding: 5rem 2rem;
+            background: var(--bg-primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .story-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .story-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-image {
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-xl);
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            /* Placeholder center */
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-light);
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-primary);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: var(--accent-soft);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            color: var(--accent-primary);
+        }
+
+        .value-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Reuse -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="index.html"
+                    style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:1rem;">
+                    <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" width="40" height="40"
+                            stroke="currentColor">
+                            <circle cx="50" cy="50" r="40" stroke-width="2" />
+                        </svg></div>
+                    <div class="logo-text">
+                        <h1 class="logo-title">Psixologik Baholash</h1>
+                        <p class="logo-subtitle">Professional platforma</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('uz', event)" data-lang="uz">UZ</button>
+                    <button class="lang-btn" onclick="changeLanguage('en', event)" data-lang="en">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('ru', event)" data-lang="ru">RU</button>
+                </div>
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                        </path>
+                    </svg>
+                    <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="login-btn" onclick="window.location.href='index.html'" data-translate="dashboard">Bosh
+                    sahifa</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header reveal-item">
+        <h1 class="page-title" data-translate="about_title">Biz haqimizda</h1>
+        <p class="page-subtitle" data-translate="about_subtitle">Har bir o'quvchining yashirin iste'dodini kashf etish
+            va ularni porloq kelajak sari
+            yo'naltirish.</p>
+    </div>
+
+    <!-- Content -->
+    <section class="content-section">
+        <div class="container">
+
+            <div class="story-grid">
+                <div class="story-content reveal-item" style="transition-delay: 100ms;">
+                    <h2 data-translate="who_we_are_title">Biz kimmiz?</h2>
+                    <p data-translate="who_we_are_p1">Bizning platformamiz O'zbekiston ta'lim tizimini rivojlantirishga
+                        hissa qo'shish maqsadida
+                        tashkil etilgan innovatsion loyihadir. Biz zamonaviy psixologiya va texnologiyalarni
+                        birlashtirib, maktab o'quvchilari uchun noyob baholash tizimini yaratdik.</p>
+                    <p data-translate="who_we_are_p2">Jamoamiz tajribali psixologlar, pedagoglar va dasturchilardan
+                        iborat bo'lib, har bir test savoli
+                        va tahlil usuli ilmiy asoslangan holda ishlab chiqilgan.</p>
+                </div>
+                <div class="story-image reveal-item" style="transition-delay: 300ms;">
+                    <i class="fas fa-users" style="font-size: 5rem;"></i>
+                    <!-- Placeholder for image -->
+                    <span>Jamoa Foto</span>
+                </div>
+            </div>
+
+            <h2 class="reveal-item" data-translate="our_values_title"
+                style="text-align:center; font-family:'Playfair Display', serif; font-size:2.5rem; margin-bottom:3rem; color:var(--text-primary);">
+                Bizning Qadriyatlarimiz</h2>
+
+            <div class="values-grid">
+                <div class="value-card reveal-item" style="transition-delay: 100ms;">
+                    <div class="value-icon">🎯</div>
+                    <h3 class="value-title" data-translate="value_accuracy_title">Aniqlik</h3>
+                    <p style="color:var(--text-secondary);" data-translate="value_accuracy_desc">Har bir natija chuqur
+                        tahlil qilinadi va 95% dan yuqori
+                        aniqlikni ta'minlaydi.</p>
+                </div>
+                <div class="value-card reveal-item" style="transition-delay: 200ms;">
+                    <div class="value-icon">🔒</div>
+                    <h3 class="value-title" data-translate="value_security_title">Xavfsizlik</h3>
+                    <p style="color:var(--text-secondary);" data-translate="value_security_desc">Foydalanuvchilar
+                        ma'lumotlari to'liq himoyalangan va sir
+                        saqlanadi.</p>
+                </div>
+                <div class="value-card reveal-item" style="transition-delay: 300ms;">
+                    <div class="value-icon">💡</div>
+                    <h3 class="value-title" data-translate="value_development_title">Rivojlanish</h3>
+                    <p style="color:var(--text-secondary);" data-translate="value_development_desc">Biz shunchaki
+                        baholamaymiz, balki o'sish va rivojlanish
+                        uchun yo'l ko'rsatamiz.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Reuse -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <h5 data-translate="quick_links">Tez havolalar</h5>
+                <ul>
+                    <li><a href="about.html" data-translate="about">Biz haqimizda</a></li>
+                    <li><a href="contact.html" data-translate="contact">Bog'lanish</a></li>
+                    <li><a href="privacy.html" data-translate="privacy">Maxfiylik</a></li>
+                    <li><a href="terms.html" data-translate="terms">Shartlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Psixologik Baholash. <span data-translate="all_rights">Barcha huquqlar
+                        himoyalangan.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="main-script.js"></script>
+</body>
+
+</html>
